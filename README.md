@@ -1,34 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
 
-## Getting Started
+# 🎨 Chatbot Widget Customizer
 
-First, run the development server:
+**Theme your embeddable chatbot widget — live.**
 
-```bash
+Pick colors, preview instantly, ship a themed widget to your site.
+
+`Next.js` · `TypeScript` · `Tailwind CSS`
+
+</div>
+
+---
+
+## 📖 About
+
+A control panel for making an embedded chatbot widget feel like *your* product instead of a generic bubble. Customize widget theming through a visual interface with real-time preview, persist themes via a themes API, and load the finished widget on any page with a single script tag (`public/chatbot.dev.js`).
+
+## ✨ Features
+
+- 🎨 **Visual theme editor** — color pickers for widget appearance
+- 👀 **Live preview** — see changes as you make them via `ChatbotPreview`
+- 💾 **Themes API** — `src/app/api/themes` route persists and serves theme configs
+- 📦 **Embeddable widget script** — drop-in `chatbot.dev.js` for any site
+- 🧩 **Demo page** — try the full flow at `/demo`
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | Next.js (App Router) + TypeScript |
+| Styling | Tailwind CSS |
+| UI components | Reusable component library (`components/`) |
+| Data | API routes + lightweight DB layer (`lib/db.ts`) |
+
+## 🚀 Getting Started
+
+```sh
+git clone https://github.com/tanishqsrivastavaa/chatbot-ui-widget-customization.git
+cd chatbot-ui-widget-customization
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) — head to `/demo` to see the widget with your custom theme applied.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📁 Project Structure
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+├── app/
+│   ├── api/themes/route.ts   # Theme persistence API
+│   ├── demo/page.tsx         # Live demo page
+│   └── page.tsx              # Customizer UI
+├── components/
+│   ├── ChatbotPreview.tsx    # Real-time widget preview
+│   ├── ColorPicker.tsx       # Theme color controls
+│   └── SectionCard.tsx       # Layout primitives
+├── lib/db.ts                 # Data layer
+└── types/theme.ts            # Theme type definitions
+public/
+└── chatbot.dev.js            # Embeddable widget script
+```
